@@ -6,6 +6,9 @@ STTC Path adalah aplikasi web yang membantu mahasiswa Informatika STT Cipasung m
 
 Proyek ini dibuat sebagai Tugas Besar (UAS) mata kuliah **Komunikasi Antar Personal (KAP)**, Program Studi Informatika, Sekolah Tinggi Teknologi Cipasung, Tahun Akademik 2026/2027, dengan dosen pengampu **Ibu Resta Maolina Maora, S.Kom.**
 
+🌐 **Coba aplikasinya:** https://sttcpath.infinityfreeapp.com
+(akun demo: `sinta@sttc.ac.id` / `sttcpath123`)
+
 ---
 
 ## Kelompok 6
@@ -52,6 +55,8 @@ Hasil wawancara dengan mahasiswa Informatika STT Cipasung menunjukkan bahwa bany
 - **Metode pengembangan:** Waterfall
 
 ## Cara menjalankan
+
+Versi daring sudah dipasang di hosting gratis InfinityFree: https://sttcpath.infinityfreeapp.com. Langkah di bawah ini untuk menjalankan aplikasi di laptop sendiri dengan XAMPP. Untuk memasang di hosting, buat database lewat panel hosting, import `database/sttc_path_hosting.sql`, unggah isi folder (`index.html`, `api`, `assets`, `halaman`) ke `htdocs`, lalu sesuaikan `api/config.php` dengan data MySQL hosting. Jangan push `config.php` yang berisi password hosting ke GitHub.
 
 1. Pasang **XAMPP**, lalu salin folder `sttc-path` ke `C:\xampp\htdocs\`.
 2. Buka **XAMPP Control Panel**, lalu nyalakan **Apache** dan **MySQL**.
