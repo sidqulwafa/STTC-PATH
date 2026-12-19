@@ -1,0 +1,39 @@
+<!-- Halaman Daftar akun (UC-01)
+     Bagian ini dimuat ke index.html oleh dc-runtime.js. {{nama}} diisi dari assets/js/app.js -->
+<sc-if value="{{isRegister}}" hint-placeholder-val="{{ false }}">
+<div class="{{fcardClass}}" style="flex: 1 1 380px; border-radius: 30px; padding: 30px; box-sizing: border-box; background: var(--card); display: flex; flex-direction: column; gap: 12px">
+<div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em">Buat akun</h2>
+<p style="margin: 0; color: var(--muted)">Khusus mahasiswa STT Cipasung.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<label for="r-nama" style="font-size: 13px; font-weight: 600; color: var(--text3)">Nama lengkap</label>
+<input id="r-nama" type="text" autocomplete="name" value="{{r.nama}}" onChange="{{rNama}}" style="padding: 11px 14px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 12px; font-size: 15px; min-height: 44px; box-sizing: border-box; width: 100%; background: var(--sunken); color: var(--text)">
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<label for="r-nim" style="font-size: 13px; font-weight: 600; color: var(--text3)">NIM</label>
+<input id="r-nim" type="text" autocomplete="off" inputmode="numeric" value="{{r.nim}}" onChange="{{rNim}}" style="padding: 11px 14px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 12px; font-size: 15px; min-height: 44px; box-sizing: border-box; width: 100%; background: var(--sunken); color: var(--text)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<label for="r-prodi" style="font-size: 13px; font-weight: 600; color: var(--text3)">Program studi</label>
+<select id="r-prodi" value="{{r.prodi}}" onChange="{{rProdi}}" style="padding: 11px 12px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 12px; font-size: 15px; min-height: 44px; width: 100%; background: var(--sunken); color: var(--text)">
+<option value="Informatika">Informatika</option>
+</select>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<label for="r-email" style="font-size: 13px; font-weight: 600; color: var(--text3)">Email kampus</label>
+<input id="r-email" type="email" autocomplete="off" value="{{r.email}}" onChange="{{rEmail}}" placeholder="nama@sttcipasung.ac.id" style="padding: 11px 14px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 12px; font-size: 15px; min-height: 44px; box-sizing: border-box; width: 100%; background: var(--sunken); color: var(--text)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<label for="r-pass" style="font-size: 13px; font-weight: 600; color: var(--text3)">Kata sandi (min. 8 karakter)</label>
+<input id="r-pass" type="password" autocomplete="new-password" value="{{r.pass}}" onChange="{{rPass}}" style="padding: 11px 14px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 12px; font-size: 15px; min-height: 44px; box-sizing: border-box; width: 100%; background: var(--sunken); color: var(--text)">
+</div>
+<sc-if value="{{hasRErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; border: 1px solid rgba(180, 83, 9, 0.3); background: var(--warnSoft); border-radius: 12px; padding: 10px 14px; color: var(--warn); font-size: 14px">{{rErr}}</p>
+</sc-if>
+<button onClick="{{doRegister}}" style="background: var(--nav-active); color: var(--nav-active-text); border: none; border-radius: 999px; padding: 13px 22px; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 48px">Buat akun</button>
+<p style="margin: 0; font-size: 14px; color: var(--muted); text-align: center">Sudah punya akun? <button onClick="{{goLogin}}" style="background: none; border: none; color: var(--accentText); font-weight: 700; font-size: 14px; cursor: pointer; padding: 8px 2px; min-height: 40px">Masuk</button></p>
+</div>
+</sc-if>

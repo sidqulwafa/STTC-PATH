@@ -1,0 +1,45 @@
+<!-- Halaman Peta Belajar (UC-05)
+     Bagian ini dimuat ke index.html oleh dc-runtime.js. {{nama}} diisi dari assets/js/app.js -->
+<sc-if value="{{isPeta}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; animation: pageIn 0.5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--accentText)">PETA BELAJAR</p>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em">{{pv.name}}</h1>
+<p style="margin: 0; color: var(--muted)">{{pv.doneText}}</p>
+</div>
+<div role="group" aria-label="Pilih jalur" style="position: relative; display: flex; gap: 4px; background: var(--card); border-radius: 999px; padding: 4px; align-self: flex-start">
+<div aria-hidden="true" style="{{pathInd}}"></div>
+<sc-for list="{{pathSwitch}}" as="w" hint-placeholder-count="2">
+<button class="mag" onClick="{{w.pick}}" aria-pressed="{{w.active}}" style="{{w.style}}"><span class="nl">{{w.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="background: var(--card); border-radius: 22px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<div style="flex: 1 1 260px; height: 10px; border-radius: 999px; background: rgba(var(--ink-rgb), 0.08); overflow: hidden"><div style="{{pv.barStyle}}"></div></div>
+<span style="font-weight: 800">{{pv.pct}}%</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted)"><span style="width: 10px; height: 10px; border-radius: 999px; background: var(--accent)"></span>Selesai</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted)"><span style="width: 10px; height: 10px; border-radius: 999px; background: #E8A317"></span>Sedang dipelajari</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted)"><span style="width: 10px; height: 10px; border-radius: 999px; background: rgba(var(--ink-rgb), 0.25)"></span>Terkunci</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted)"><span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 2px; height: 14px"><span style="display: block; width: 4px; height: 5px; border-radius: 2px; background: var(--text)"></span><span style="display: block; width: 4px; height: 8px; border-radius: 2px; background: var(--text)"></span><span style="display: block; width: 4px; height: 11px; border-radius: 2px; background: rgba(var(--ink-rgb), 0.18)"></span><span style="display: block; width: 4px; height: 14px; border-radius: 2px; background: rgba(var(--ink-rgb), 0.18)"></span></span>Tingkat kesulitan</span>
+</div>
+
+<div style="position: relative; display: flex; flex-direction: column; gap: 14px; padding: 6px 0; {{petaAnim}}">
+<div aria-hidden="true" class="pline" style="position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 999px; background: rgba(var(--ink-rgb), 0.08)"></div>
+<div aria-hidden="true" class="trk" style="{{pv.trackStyle}}"></div>
+<sc-for list="{{pv.nodes}}" as="n" hint-placeholder-count="6">
+<div class="prow" style="{{n.rowStyle}}">
+<span aria-hidden="true" class="{{n.dotClass}}" style="{{n.dotStyle}}">{{n.num}}</span>
+<button class="{{n.cardClass}}" onClick="{{n.open}}" aria-label="{{n.aria}}" style="{{n.cardStyle}}">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="{{n.badgeStyle}}">{{n.statusLabel}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text3); font-weight: 600"><span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 2px; height: 14px"><sc-for list="{{n.bars}}" as="b" hint-placeholder-count="4"><span style="{{b.style}}"></span></sc-for></span>{{n.levelLabel}}<span style="color: var(--muted); font-weight: 400">· {{n.minutes}} mnt</span></span>
+</span>
+<span style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: var(--text)">{{n.title}}</span>
+<span style="font-size: 14px; color: var(--muted)">{{n.short}}</span>
+</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>

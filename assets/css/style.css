@@ -1,0 +1,126 @@
+/* STTC Path — gaya tampilan (warna, kaca/glass, animasi, tema gelap, versi HP) */
+html{min-height:100%}
+body{margin:0;background:transparent}
+a{color:#15803D}a:hover{color:#166534}
+button,input,select,textarea{font-family:inherit}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
+@keyframes pageIn{from{opacity:0;filter:blur(14px);transform:scale(1.012)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes blurOut{to{opacity:0;filter:blur(12px);transform:scale(0.988)}}
+@keyframes riseIn{from{opacity:0;translate:0 18px;scale:0.97}to{opacity:1;translate:0 0;scale:1}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes popIn{0%{transform:scale(0.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes roll{0%{transform:translateY(0);filter:blur(0)}30%{filter:blur(1.6px)}100%{transform:translateY(var(--to));filter:blur(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.12)}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1.05)}100%{transform:translate(-70px,50px) scale(0.95)}}
+@keyframes drift3{0%{transform:translate(0,0)}100%{transform:translate(50px,-60px)}}
+@keyframes lensIn{0%{clip-path:circle(0% at 50% 50vh);filter:blur(30px) saturate(1.5);transform:scale(1.14)}45%{filter:blur(14px) saturate(1.3)}100%{clip-path:circle(140% at 50% 50vh);filter:blur(0) saturate(1);transform:scale(1)}}
+@keyframes logoIn{0%{opacity:0;transform:scale(0.7);filter:blur(12px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes orb{0%,100%{transform:scale(1);opacity:0.75}50%{transform:scale(1.15);opacity:1}}
+@keyframes loadBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.g [style*="background: var(--card)"]{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 var(--glassEdge),0 1px 2px rgba(10,30,18,0.04),0 14px 34px rgba(10,30,18,0.08);outline:1px solid var(--glassLine);outline-offset:-1px}
+.lift{transition:transform 0.45s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s}
+.lift:hover{transform:translateY(-6px)}
+.sbtn{transition:background-color 0.25s, color 0.25s}
+.sbtn:hover{background-color:rgba(var(--ink-rgb),0.06)}
+.qa{transition:transform 0.4s cubic-bezier(.34,1.56,.64,1)}
+.qa:hover{transform:translateY(-3px)}
+.tt{position:relative}
+.tt .tt-tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);opacity:0;pointer-events:none;background:#0F1F16;color:#FFFFFF;font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;white-space:nowrap;transition:all 0.18s;z-index:10}
+.tt:hover .tt-tip,.tt:focus-visible .tt-tip{opacity:1;transform:translate(0,-50%)}
+@keyframes dotPop{0%{scale:0;rotate:-180deg;opacity:0}60%{scale:1.25;rotate:12deg;opacity:1}100%{scale:1;rotate:0deg}}
+@keyframes ripple{0%{opacity:0.7;scale:1}100%{opacity:0;scale:2.4}}
+@keyframes orbit{to{rotate:360deg}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(232,163,23,0.55),0 0 18px 2px rgba(232,163,23,0.35)}50%{box-shadow:0 0 0 10px rgba(232,163,23,0),0 0 30px 8px rgba(232,163,23,0.5)}}
+@keyframes bob{0%,100%{translate:-50% 0}50%{translate:-50% -5px}}
+@keyframes slideL{from{opacity:0;translate:-60px 0;filter:blur(10px);rotate:y 18deg}to{opacity:1;translate:0 0;filter:blur(0);rotate:y 0deg}}
+@keyframes slideR{from{opacity:0;translate:60px 0;filter:blur(10px);rotate:y -18deg}to{opacity:1;translate:0 0;filter:blur(0);rotate:y 0deg}}
+@keyframes wire{from{scale:0 1}to{scale:1 1}}
+@keyframes flow{from{background-position:0 0}to{background-position:0 -200px}}
+@keyframes headGlow{0%,100%{box-shadow:0 0 0 4px var(--accent),0 0 12px 3px rgba(30,138,76,0.5)}50%{box-shadow:0 0 0 6px var(--accent),0 0 28px 9px rgba(95,211,148,0.65)}}
+@keyframes lockShine{0%,100%{opacity:0.55}50%{opacity:0.85}}
+.pline{transform-origin:top;animation:growY 1.3s cubic-bezier(.65,0,.35,1) both}
+.trk::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:999px;background:#FFFFFF;animation:headGlow 1.8s ease-in-out infinite}
+.dot{transition:scale 0.4s cubic-bezier(.34,1.56,.64,1)}
+.prow:hover .dot{scale:1.18}
+.dot-done::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid var(--accent);animation:ripple 1.1s var(--rd,0ms) ease-out both;pointer-events:none}
+.dot-cur::before{content:"";position:absolute;inset:-10px;border-radius:999px;border:2px dashed rgba(232,163,23,0.85);animation:orbit 6s linear infinite;pointer-events:none}
+.dot-cur::after{content:"Kamu di sini";position:absolute;left:50%;bottom:calc(100% + 14px);translate:-50% 0;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:0.02em;padding:4px 9px;border-radius:999px;background:#E8A317;color:#1A1200;box-shadow:0 6px 14px rgba(232,163,23,0.35);animation:bob 1.8s ease-in-out infinite;pointer-events:none}
+.pcard{position:relative}
+.pcard::before{content:"";position:absolute;top:50%;width:22px;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--wire);animation:wire 0.45s var(--wd,0ms) cubic-bezier(.65,0,.35,1) both}
+.pcard.l::before{right:-22px;transform-origin:left}
+.pcard.r::before{left:-22px;transform-origin:right}
+.pcard{transition:transform 0.45s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(10,30,18,0.12)}
+.trace{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 0.8s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tDot{from{opacity:0;r:0}to{opacity:1}}
+@keyframes tRing{0%{opacity:0.9;r:9}100%{opacity:0;r:70}}
+@keyframes lensAt{0%{clip-path:circle(0px at var(--ox) var(--oy));filter:blur(22px) saturate(1.5);transform:scale(1.08)}45%{filter:blur(10px) saturate(1.25)}100%{clip-path:circle(150vmax at var(--ox) var(--oy));filter:blur(0) saturate(1);transform:scale(1)}}
+@keyframes dropIn{0%{opacity:0;translate:0 -46px;scale:0.7;filter:blur(8px)}100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes popUp{0%{opacity:0;translate:0 18px;scale:0.6}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes railIn{0%{opacity:0;translate:-60px 0;rotate:-25deg;scale:0.6}100%{opacity:1;translate:0 0;rotate:0deg;scale:1}}
+@keyframes heroIn{0%{opacity:0;translate:-90px 0;rotate:y 28deg;scale:0.92;filter:blur(12px)}100%{opacity:1;translate:0 0;rotate:y 0deg;scale:1;filter:blur(0)}}
+@keyframes cardIn{0%{opacity:0;translate:0 50px;scale:0.6;rotate:-8deg}100%{opacity:1;translate:0 0;scale:1;rotate:0deg}}
+@keyframes riseUp{0%{opacity:0;translate:0 70px;filter:blur(8px)}100%{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes formIn{0%{opacity:0;translate:40px 0;filter:blur(6px)}100%{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.app,.ain,.hero{perspective:1200px}
+.app header > *{animation:dropIn 0.8s cubic-bezier(.34,1.56,.64,1) both}.app header > *:nth-child(2){animation-delay:90ms}.app header > *:nth-child(3){animation-delay:180ms}.app header > *:nth-child(4){animation-delay:270ms}.app header > *:nth-child(5){animation-delay:360ms}.app header > *:nth-child(6){animation-delay:450ms}
+.app nav button{animation:popUp 0.55s cubic-bezier(.34,1.56,.64,1) backwards}.app nav button:nth-child(2){animation-delay:320ms}.app nav button:nth-child(3){animation-delay:380ms}.app nav button:nth-child(4){animation-delay:440ms}.app nav button:nth-child(5){animation-delay:500ms}.app nav button:nth-child(1){animation-delay:260ms}
+.app aside > div > button{animation:railIn 0.7s cubic-bezier(.34,1.56,.64,1) backwards}.app aside > div > button:nth-child(2){animation-delay:400ms}.app aside > div > button:nth-child(3){animation-delay:480ms}.app aside > div > button:nth-child(1){animation-delay:320ms}
+.statg > .lift{animation:cardIn 0.8s cubic-bezier(.34,1.56,.64,1) both}.statg > .lift:nth-child(2){animation-delay:490ms}.statg > .lift:nth-child(3){animation-delay:600ms}.statg > .lift:nth-child(4){animation-delay:710ms}.statg > .lift:nth-child(1){animation-delay:380ms}
+.lowr > section{animation:riseUp 0.9s cubic-bezier(.16,1,.3,1) both}.lowr > section:nth-child(2){animation-delay:700ms}.lowr > section:nth-child(1){animation-delay:560ms}
+.ain .chips > span{animation:popUp 0.5s cubic-bezier(.34,1.56,.64,1) both}.ain .chips > span:nth-child(2){animation-delay:720ms}.ain .chips > span:nth-child(3){animation-delay:790ms}.ain .chips > span:nth-child(4){animation-delay:860ms}.ain .chips > span:nth-child(1){animation-delay:650ms}
+.fcard > *{animation:formIn 0.7s cubic-bezier(.16,1,.3,1) both}.fcard > *:nth-child(2){animation-delay:260ms}.fcard > *:nth-child(3){animation-delay:320ms}.fcard > *:nth-child(4){animation-delay:380ms}.fcard > *:nth-child(5){animation-delay:440ms}.fcard > *:nth-child(6){animation-delay:500ms}.fcard > *:nth-child(7){animation-delay:560ms}.fcard > *:nth-child(8){animation-delay:620ms}.fcard > *:nth-child(9){animation-delay:680ms}.fcard > *:nth-child(10){animation-delay:740ms}.fcard > *:nth-child(11){animation-delay:800ms}.fcard > *:nth-child(12){animation-delay:860ms}.fcard > *:nth-child(1){animation-delay:200ms}
+.app aside > div{animation:railIn 0.7s cubic-bezier(.34,1.56,.64,1) 0.2s backwards}
+.hero{animation:heroIn 1s cubic-bezier(.16,1,.3,1) 0.15s both}
+.ain > div:first-child{animation:heroIn 1s cubic-bezier(.16,1,.3,1) backwards}
+.ain h1{animation:riseUp 0.9s cubic-bezier(.16,1,.3,1) 0.3s both}
+.ringf{animation:floatY 4s ease-in-out infinite}
+@keyframes formOut{to{opacity:0;filter:blur(8px);scale:0.96}}
+@keyframes formIn2{from{opacity:0;filter:blur(10px);scale:0.96}to{opacity:1;filter:blur(0);scale:1}}
+.fcard.out-fwd,.fcard.out-back{animation:formOut 0.28s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
+.fcard.in-fwd,.fcard.in-back{animation:formIn2 0.6s 0.3s cubic-bezier(.16,1,.3,1) backwards}
+.ain > div:first-child{position:relative;z-index:2}
+.ain > div:first-child > span{transition:translate 1.1s cubic-bezier(.77,0,.18,1)}
+.ain.reg > div:first-child > span:first-of-type{translate:-80px 60px}
+.ain.reg > div:first-child > span:nth-of-type(2){translate:90px -50px}
+@media (min-width: 860px){
+.ain > div:first-child,.ain .fcard{transition:translate 0.85s cubic-bezier(.77,0,.18,1)}
+.ain.reg > div:first-child{translate:calc(100% + 16px) 0}
+.ain.reg .fcard{translate:calc(-100% - 16px) 0}
+.ain{align-items:stretch;min-height:680px}
+.ain > div{min-height:680px}
+.fcard{justify-content:center}
+}
+.mag{transition:color 0.35s}
+.mag .nl{display:inline-block;transition:scale 0.35s cubic-bezier(.34,1.56,.64,1), letter-spacing 0.35s}
+.mag:hover .nl,.mag:focus-visible .nl{scale:1.08;letter-spacing:0.01em}
+.mag:active .nl{scale:0.94}
+@keyframes tabInA{from{opacity:0;translate:var(--dx) 0;scale:0.96;filter:blur(8px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes tabInB{from{opacity:0;translate:var(--dx) 0;scale:0.96;filter:blur(8px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes dotPop2{0%{scale:0;rotate:-180deg;opacity:0}60%{scale:1.25;rotate:12deg;opacity:1}100%{scale:1;rotate:0deg}}
+@keyframes slideL2{from{opacity:0;translate:-60px 0;filter:blur(10px);rotate:y 18deg}to{opacity:1;translate:0 0;filter:blur(0);rotate:y 0deg}}
+@keyframes slideR2{from{opacity:0;translate:60px 0;filter:blur(10px);rotate:y -18deg}to{opacity:1;translate:0 0;filter:blur(0);rotate:y 0deg}}
+.app aside .tt{scale:1;transition:scale 0.4s cubic-bezier(.34,1.56,.64,1), background-color 0.3s, color 0.3s, box-shadow 0.3s!important}
+.app aside .tt:hover,.app aside .tt:focus-visible{scale:1.22;box-shadow:0 8px 20px rgba(10,30,18,0.16)}
+.app aside .tt:hover svg{animation:iconWiggle 0.5s ease}
+.app aside .tt:active{scale:0.92}
+.app aside .tt-tip{display:none}
+@keyframes iconWiggle{0%,100%{rotate:0deg}30%{rotate:-12deg}60%{rotate:8deg}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-fade="on"] *{transition-property:background-color,color,border-color!important;transition-duration:0.45s!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}[style*="--to"]{transform:translateY(var(--to))}}
+
+/* Menu utama menyusut di layar HP supaya kelima tombol tetap terlihat (NFR-002) */
+nav[aria-label="Menu utama"]{--nw:min(104px,calc((100vw - 62px) / 5))}
+@media (max-width:480px){nav[aria-label="Menu utama"] button{font-size:13px!important}}
+/* Kolom yang diisi otomatis oleh browser tetap memakai warna tema, tidak biru */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--text);caret-color:var(--text);box-shadow:inset 0 0 0 1000px var(--sunken)!important;transition:background-color 9999s ease-out 0s}

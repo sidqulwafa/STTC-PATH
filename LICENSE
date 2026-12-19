@@ -1,0 +1,38 @@
+Hak Cipta (c) 2026 Kelompok 6
+Hisyam Amnan Nur Jaman, Indah Putri Kirana, Sidqul Wafa, dan Moch Rizky Ilahi P
+Program Studi Informatika, Sekolah Tinggi Teknologi Cipasung
+
+SELURUH HAK DILINDUNGI (ALL RIGHTS RESERVED)
+
+Aplikasi STTC Path, termasuk namun tidak terbatas pada kode program, desain
+antarmuka, logo, struktur basis data, dan isi materi di dalam repositori ini,
+merupakan hasil karya Kelompok 6 dan dilindungi hak cipta.
+
+Repositori ini dipublikasikan untuk keperluan penilaian akademik Tugas Besar
+mata kuliah Komunikasi Antar Personal (KAP) dan untuk dilihat sebagai bahan
+pembelajaran. Pihak lain boleh melihat dan membaca isi repositori ini.
+
+Tanpa izin tertulis dari Kelompok 6, pihak lain DILARANG:
+1. menyalin, memperbanyak, atau menyebarkan sebagian maupun seluruh isi
+   repositori ini;
+2. mengubah atau membuat karya turunan dari repositori ini;
+3. menggunakan repositori ini untuk tujuan komersial;
+4. mengakui atau mengumpulkan sebagian maupun seluruh isi repositori ini
+   sebagai karya sendiri.
+
+Setiap kutipan atau rujukan terhadap proyek ini wajib mencantumkan nama
+Kelompok 6 dan tautan repositori ini.
+
+Pengecualian: file assets/js/dc-runtime.js memuat pustaka pihak ketiga
+(React) yang tetap tunduk pada lisensi aslinya.
+
+-------------------------------------------------------------------------------
+
+Copyright (c) 2026 Kelompok 6 (Hisyam Amnan Nur Jaman, Indah Putri Kirana,
+Sidqul Wafa, and Moch Rizky Ilahi P), Informatics Study Program,
+Sekolah Tinggi Teknologi Cipasung. All rights reserved.
+
+No part of this repository may be copied, modified, distributed, or presented
+as one's own work without prior written permission from the authors, except
+for the third-party library in assets/js/dc-runtime.js, which remains under its
+original license.

@@ -1,0 +1,26 @@
+<!-- Halaman Masuk (UC-02)
+     Bagian ini dimuat ke index.html oleh dc-runtime.js. {{nama}} diisi dari assets/js/app.js -->
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div class="{{fcardClass}}" style="flex: 1 1 380px; border-radius: 30px; padding: 34px; box-sizing: border-box; background: var(--card); display: flex; flex-direction: column; gap: 14px">
+<div>
+<h2 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Masuk</h2>
+<p style="margin: 0; color: var(--muted)">Gunakan email kampus atau NIM.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="l-email" style="font-size: 13px; font-weight: 600; color: var(--text3)">Email kampus atau NIM</label>
+<input id="l-email" type="text" value="{{lEmail}}" onChange="{{onLEmail}}" onKeyDown="{{loginKey}}" placeholder="nama@sttcipasung.ac.id" autocomplete="username" style="padding: 13px 16px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 14px; font-size: 15px; min-height: 48px; box-sizing: border-box; width: 100%; background: var(--sunken); color: var(--text)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="l-pass" style="font-size: 13px; font-weight: 600; color: var(--text3)">Kata sandi</label>
+<input id="l-pass" type="password" value="{{lPass}}" onChange="{{onLPass}}" onKeyDown="{{loginKey}}" autocomplete="current-password" style="padding: 13px 16px; border: 1px solid rgba(var(--ink-rgb), 0.1); border-radius: 14px; font-size: 15px; min-height: 48px; box-sizing: border-box; width: 100%; background: var(--sunken); color: var(--text)">
+</div>
+<sc-if value="{{hasLOk}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; border: 1px solid rgba(var(--accent-rgb), 0.35); background: var(--accentSoft); border-radius: 12px; padding: 10px 14px; color: var(--accentText); font-size: 14px">{{lOk}}</p>
+</sc-if>
+<sc-if value="{{hasLErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin: 0; border: 1px solid rgba(180, 83, 9, 0.3); background: var(--warnSoft); border-radius: 12px; padding: 10px 14px; color: var(--warn); font-size: 14px">{{lErr}}</p>
+</sc-if>
+<button onClick="{{doLogin}}" style="background: var(--nav-active); color: var(--nav-active-text); border: none; border-radius: 999px; padding: 14px 22px; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 50px">Masuk</button>
+<p style="margin: 0; font-size: 14px; color: var(--muted); text-align: center">Belum punya akun? <button onClick="{{goRegister}}" style="background: none; border: none; color: var(--accentText); font-weight: 700; font-size: 14px; cursor: pointer; padding: 8px 2px; min-height: 40px">Daftar</button></p>
+</div>
+</sc-if>

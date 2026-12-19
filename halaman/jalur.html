@@ -1,0 +1,37 @@
+<!-- Halaman Pilih Jalur (UC-04)
+     Bagian ini dimuat ke index.html oleh dc-runtime.js. {{nama}} diisi dari assets/js/app.js -->
+<sc-if value="{{isJalur}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px; animation: pageIn 0.5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em">Pilih jalur belajar</h1>
+<p style="margin: 0; color: var(--muted)">Setiap jalur berisi topik berurutan dari dasar sampai siap praktik.</p>
+</div>
+<div role="group" aria-label="Saring bidang" style="position: relative; display: flex; gap: 4px; background: var(--card); border-radius: 999px; padding: 4px">
+<div aria-hidden="true" style="{{prodiInd}}"></div>
+<sc-for list="{{prodiPills}}" as="f" hint-placeholder-count="3">
+<button class="mag" onClick="{{f.pick}}" aria-pressed="{{f.active}}" style="{{f.style}}"><span class="nl">{{f.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{pathCards}}" as="p" hint-placeholder-count="4">
+<article class="lift" style="{{p.cardStyle}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="{{p.iconStyle}}">{{p.initial}}</span>
+<span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--text3)">{{p.cat}}</span>
+</div>
+<div>
+<p style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em">{{p.name}}</p>
+<p style="margin: 4px 0 0; color: var(--muted); font-size: 14px">{{p.desc}}</p>
+</div>
+<p style="margin: 0; font-size: 13px; color: var(--text3)">{{p.meta}}</p>
+<sc-if value="{{p.started}}" hint-placeholder-val="{{ false }}">
+<span style="display: block; height: 8px; border-radius: 999px; background: rgba(var(--ink-rgb), 0.08); overflow: hidden"><span style="{{p.barStyle}}"></span></span>
+</sc-if>
+<button onClick="{{p.action}}" style="{{p.btnStyle}}">{{p.btnLabel}}</button>
+</article>
+</sc-for>
+</div>
+</div>
+</sc-if>
